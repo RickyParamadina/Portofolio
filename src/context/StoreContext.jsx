@@ -13,15 +13,12 @@ export function useStore() {
 
 export function StoreProvider({ children }) {
   const [data, setData] = useState(loadData);
-  const [editMode, setEditMode] = useState(false);
-  const [manageTab, setManageTab] = useState(null);
+  const editMode = false;
   const [toasts, setToasts] = useState([]);
   const [imgVersion, setImgVersion] = useState(0);
 
   const dataRef = useRef(data);
   dataRef.current = data;
-  const editRef = useRef(editMode);
-  editRef.current = editMode;
 
   const toast = useCallback((message, type = 'info') => {
     const id = Date.now() + Math.random();
@@ -63,8 +60,7 @@ export function StoreProvider({ children }) {
     try {
       const blob = p.cvName ? await getBlob('cv') : null;
       if (!blob) {
-        toast('CV belum diunggah. Aktifkan Edit Portfolio, lalu buka Manage Content > Profil untuk mengunggahnya.');
-        if (editRef.current) setManageTab('profile');
+        toast('CV belum tersedia untuk diunduh.');
         return;
       }
       const url = URL.createObjectURL(blob);
@@ -81,8 +77,8 @@ export function StoreProvider({ children }) {
   }, [toast]);
 
   const value = useMemo(
-    () => ({ data, editMode, setEditMode, manageTab, setManageTab, toasts, toast, imgVersion, patch, upsert, remove, replaceAll, resetAll, downloadCv }),
-    [data, editMode, manageTab, toasts, toast, imgVersion, patch, upsert, remove, replaceAll, resetAll, downloadCv]
+    () => ({ data, editMode, toasts, toast, imgVersion, patch, upsert, remove, replaceAll, resetAll, downloadCv }),
+    [data, toasts, toast, imgVersion, patch, upsert, remove, replaceAll, resetAll, downloadCv]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

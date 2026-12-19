@@ -3,8 +3,6 @@ import { MotionConfig } from 'framer-motion';
 import { StoreProvider, useStore } from './context/StoreContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import EditBar from './components/EditBar';
-import ManagePanel from './components/ManagePanel';
 import Toasts from './components/Toasts';
 import Home from './pages/Home';
 
@@ -18,8 +16,6 @@ function Shell() {
       <Navbar />
       <Home />
       <Footer />
-      <EditBar />
-      <ManagePanel />
       <Toasts />
     </>
   );

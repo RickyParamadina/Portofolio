@@ -1,6 +1,6 @@
 # Personal Branding & Portfolio (React + Vite)
 
-Website portfolio frontend-only dengan mode edit bawaan. Tidak ada backend, database, atau login.
+Website portfolio frontend-only dalam mode baca-saja. Tidak ada backend, database, atau login.
 
 ## Menjalankan
 
@@ -13,20 +13,11 @@ npm run preview    # coba hasil build secara lokal
 
 Butuh Node.js 18 atau lebih baru.
 
-## Cara mengisi konten
-
-1. Klik tombol **Edit Portfolio** (kanan bawah). Tombol tambah / edit / hapus muncul di tiap section.
-2. Klik **Manage Content** untuk mengubah nama, headline, foto profil, CV (PDF), teks About, dan kontak.
-3. Skill, project, pengalaman, sertifikat, dan galeri diedit langsung di section masing-masing.
-4. Tab **Data** berisi Export JSON, Import JSON, dan Reset ke data awal (dengan konfirmasi).
-
 ## Penyimpanan data (penting)
 
-- Teks disimpan di `localStorage`, gambar dan CV di `IndexedDB`, keduanya di browser Anda.
-- Data **tidak** tersinkron ke browser atau perangkat lain, dan hilang jika data browser dibersihkan.
-- Gunakan **Export JSON** secara berkala sebagai backup.
-- Agar semua pengunjung melihat konten yang sama, ubah data default di `src/data/initialData.js` lalu deploy ulang.
-  Foto tidak ikut default; hanya tersimpan di browser tempat Anda mengunggahnya.
+- Konten publik berasal dari `public/portfolio-backup.json` dan `src/data/initialData.js`.
+- Untuk memperbarui konten, ubah file sumber tersebut dan deploy ulang.
+- Perubahan di browser pengunjung tidak mengubah konten yang dilihat pengunjung lain.
 
 ## Struktur
 
