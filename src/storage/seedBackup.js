@@ -1,17 +1,9 @@
 import { clearBlobs, putBlob } from './idb';
 import { mergeData, saveData } from './localData';
 
-const MARKER = 'portfolio:backup:2026-12-19';
+const MARKER = 'portfolio:backup:latest';
 
 export async function restorePortfolioBackup(force = false) {
-  if (!force) {
-    try {
-      if (localStorage.getItem(MARKER) === 'done') return null;
-    } catch {
-      return null;
-    }
-  }
-
   try {
     const url = new URL('portfolio-backup.json', document.baseURI).href;
     const response = await fetch(url, { cache: 'no-store' });
@@ -21,6 +13,21 @@ export async function restorePortfolioBackup(force = false) {
     if (payload.app !== 'portfolio-react' || typeof payload.data !== 'object') {
       throw new Error('Format backup tidak dikenali.');
     }
+
+    const markerValue = payload.exportedAt || 'current';
+    let markerMatches = false;
+    let storedMatches = false;
+    try {
+      markerMatches = localStorage.getItem(MARKER) === markerValue;
+      const rawStored = localStorage.getItem('portfolio:data:v1');
+      storedMatches = rawStored
+        ? JSON.stringify(mergeData(JSON.parse(rawStored))) === JSON.stringify(mergeData(payload.data))
+        : false;
+    } catch {
+      markerMatches = false;
+      storedMatches = false;
+    }
+    if (!force && markerMatches && storedMatches) return null;
 
     await clearBlobs();
     for (const [id, dataUrl] of Object.entries(payload.images || {})) {
@@ -38,7 +45,7 @@ export async function restorePortfolioBackup(force = false) {
     }
 
     saveData(merged);
-    localStorage.setItem(MARKER, 'done');
+    localStorage.setItem(MARKER, markerValue);
     return merged;
   } catch (error) {
     console.error('Gagal memulihkan backup portfolio:', error);
