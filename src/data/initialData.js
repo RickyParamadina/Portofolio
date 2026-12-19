@@ -21,13 +21,13 @@ export const initialData = {
     tagline: 'IT Student | Frontend Developer | Technology Enthusiast',
     intro:
       'I study Information Technology and enjoy building things for the web. I am curious about software, games, and digital technology, and I learn by making one project at a time.',
-    photoId: null,
-    cvName: '',
+    photoId: 'c7dd2380-38ee-461d-abf7-45ae351cab4a',
+    cvName: 'CV_Ricky_Prayoga_Saputra.pdf',
   },
   about: {
     text:
       'My path into technology started in vocational school, where I studied Light Vehicle Engineering (SMK Teknik Kendaraan Ringan) and learned to think step by step about how machines work. In 2018 I joined an internship program at Bonecom Tricom, an early taste of professional work.\n\nToday I am an Information Technology student who also works. Balancing both has taught me discipline, time management, and the value of learning by building.\n\nI am especially drawn to web and frontend development, software development, and game development. My goal is to keep sharpening my skills, build real projects, and prepare for a career in the IT industry.',
-    photoId: null,
+    photoId: '2a9126d4-bf4f-45f2-98eb-b59198b78aaf',
   },
   skills: [
     { id: 's1', group: 'programming', name: 'JavaScript', level: 1 },
@@ -117,5 +117,11 @@ export const initialData = {
   ],
   certs: [],
   gallery: [],
-  contacts: { email: '', whatsapp: '', linkedin: '', github: '', instagram: '' },
+  contacts: {
+    email: 'rickyprayogasaputra@gmail.com',
+    whatsapp: '6281212445191',
+    linkedin: 'https://www.linkedin.com/in/ricky-prayoga-saputra-9944a3457/',
+    github: 'https://github.com/RickyParamadina',
+    instagram: 'https://www.instagram.com/_zeinitsuu/',
+  },
 };

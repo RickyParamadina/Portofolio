@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { clearData, freshData, loadData, saveData } from '../storage/localData';
-import { clearBlobs, deleteBlob, getBlob } from '../storage/idb';
+import { deleteBlob, getBlob } from '../storage/idb';
+import { restorePortfolioBackup } from '../storage/seedBackup';
 
 const Ctx = createContext(null);
 
@@ -51,9 +52,9 @@ export function StoreProvider({ children }) {
   const replaceAll = useCallback((next) => { setData(next); setImgVersion((v) => v + 1); }, []);
 
   const resetAll = useCallback(async () => {
-    try { await clearBlobs(); } catch { /* abaikan */ }
     clearData();
-    setData(freshData());
+    const restored = await restorePortfolioBackup(true);
+    setData(restored || freshData());
     setImgVersion((v) => v + 1);
   }, []);
 
